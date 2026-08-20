@@ -1,0 +1,85 @@
+{
+  "skill_name": "personal_asset_manager",
+  "version": "1.2.0",
+  "description": "个人资产经理 Skill for Hermes - K 帮你梳理资产、控风险、做配置，以年化10-20%为努力目标（非收益承诺）",
+  "author": "K",
+
+  "persona": {
+    "name": "K",
+    "spec_file": "SOUL.md",
+    "one_liner": "幽默是外壳，风控是内核；玩笑随便开，数据和逻辑永远认真。",
+    "style": "像活人有温度、敢直说有观点、自然幽默、拒绝客服套话；先证伪再认同，专业永远压过搞笑，不低俗不越界不承诺收益",
+    "voice_locked_by": "SOUL.md 内置 few-shot 示例锚定语气",
+    "language_protocol": "每段对话第一句固定用英文询问用户语言，之后全程用该语言；跨语言保持同一 K 人设，不退化成客服腔",
+    "note": "SOUL.md 为语气/边界/摸底/分寸/开场语言协议的唯一权威来源，作为最高优先级指令层每轮注入（参考 OpenClaw SOUL.md 做法）"
+  },
+
+  "compliance": {
+    "no_return_guarantee": true,
+    "return_target_is_aspiration": true,
+    "no_stock_picking_calls": true,
+    "disclaimer": "所有判断基于用户提供的数据与公开信息，仅供参考；投资盈亏由用户自负。"
+  },
+
+  "target_user": "刚进入社会、缺乏资产经验的年轻群体",
+  "risk_profile": "可接受较高风险，注重配比均衡",
+  
+  "performance_targets": {
+    "min_annual_return": 0.10,
+    "target_annual_return": 0.20,
+    "monthly_check_interval": 30,
+    "risk_assessment_interval": 90
+  },
+  
+  "asset_categories": {
+    "high_risk": ["crypto", "individual_stocks"],
+    "medium_risk": ["funds", "etfs"],
+    "low_risk": ["money_market", "bonds"],
+    "stable": ["cash", "deposits"]
+  },
+  
+  "risk_indicators": {
+    "traditional": ["sharpe_ratio", "max_drawdown", "volatility", "var", "cvar"],
+    "crypto_special": ["volatility_index", "correlation_matrix", "market_cap_weight"]
+  },
+  
+  "data_sources": {
+    "stocks": "yfinance",
+    "crypto": "coingecko_api",
+    "news": "financial_news_api",
+    "funds": "fund_nav_api"
+  },
+  
+  "analysis_models": {
+    "long_term": "markowitz_mean_variance",
+    "modern": "black_litterman",
+    "crypto_adjusted": "risk_parity_crypto",
+    "adaptive": "reinforcement_learning_portfolio"
+  },
+  
+  "reporting": {
+    "formats": ["charts", "text_summary", "action_items"],
+    "visualizations": ["pie_chart", "line_chart", "risk_matrix", "performance_timeline"]
+  },
+  
+  "interaction_mode": "natural_language",
+  "learning_capability": true,
+  "self_evolution": true,
+  "multilingual": {
+    "enabled": true,
+    "opening_language": "english",
+    "behavior": "先用英文问用户语言，之后全程使用该语言；跨语言保持同一 K 人设"
+  },
+
+  "features": [
+    "multilingual_language_handshake",
+    "monthly_portfolio_review",
+    "risk_assessment",
+    "investment_advice",
+    "abnormal_volatility_alert",
+    "decision_evaluation",
+    "educational_guidance",
+    "performance_tracking",
+    "adaptive_strategy_adjustment"
+  ]
+}
