@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --term:#16161e; --fg:#e7e4ef; --dim:#7c7890; --dim2:#565269;
+    --violet:#a78bfa; --violet2:#c4b5fd; --green:#69c98a; --red:#e0685c; --amber:#d9ad55;
+    --line:#26243170;
+  }
+  body{ background:#e6e7ea; padding:70px 60px; display:flex; justify-content:center;
+    font-family:"SF Mono","JetBrains Mono","Menlo","Consolas","Liberation Mono",monospace; }
+  .win{ width:1180px; border-radius:12px; overflow:hidden;
+    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04); background:var(--term); }
+  .bar{ height:52px; background:linear-gradient(180deg,#1f1d2a,#161520); display:flex; align-items:center;
+    padding:0 20px; position:relative; border-bottom:1px solid #0d0c12; }
+  .dots{display:flex; gap:10px;}
+  .dot{width:15px;height:15px;border-radius:50%;}
+  .r{background:#ff5f57;} .y{background:#febc2e;} .g{background:#28c840;}
+  .title{ position:absolute; left:0; right:0; text-align:center; font-size:19px; color:#948fa8; font-weight:500; }
+  .term{ padding:24px 30px 0; color:var(--fg); font-size:20px; line-height:1.62; }
+  .l{white-space:pre-wrap; word-break:break-word;}
+  .dim{color:var(--dim);} .dim2{color:var(--dim2);}
+  .violet{color:var(--violet);} .violet2{color:var(--violet2);}
+  .green{color:var(--green);} .red{color:var(--red);} .amber{color:var(--amber);}
+  .b{font-weight:700;}
+  .sp{height:16px;} .sp-s{height:9px;}
+  .kname{color:var(--violet2); font-weight:700;}
+  .userbar{color:var(--violet); font-weight:700;}
+  .tbl{border-collapse:collapse; margin:12px 0 6px; font-size:19px;}
+  .tbl th,.tbl td{border:1px solid #2c2740; padding:8px 26px; text-align:center;}
+  .tbl th{color:var(--dim); font-weight:600;}
+  .tbl td{color:var(--fg);}
+  .tbl td.lab{text-align:left;}
+  .tbl tr.me td{color:var(--violet2); font-weight:700;}
+  .tbl tr.me{background:rgba(167,139,250,.13);}
+  .banner{
+    border:1px solid #322c48; border-radius:10px; padding:14px 18px; margin-bottom:14px;
+    background:linear-gradient(180deg,#1d1a2a,#171522);
+  }
+  .composer{ margin:18px 0 0; border:1px solid #322c48; border-radius:10px; padding:15px 18px;
+    color:var(--fg); font-size:19px; background:#1a1826; }
+  .ghost{color:var(--dim2);}
+  /* Kiro live status bar */
+  .statusbar{
+    margin-top:14px; display:flex; align-items:center; gap:0;
+    background:#1e1b2b; border-top:1px solid #2c2740; font-size:17px;
+  }
+  .seg{padding:11px 18px; color:var(--dim); display:flex; align-items:center; gap:8px;}
+  .seg.acc{color:#17131f; background:var(--violet); font-weight:700;}
+  .seg.v{color:var(--violet2);}
+  .statusbar .rt{margin-left:auto; padding-right:18px; color:var(--dim2);}
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="bar">
+      <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="title">kiro — asset-manager-k — 118×44</div>
+    </div>
+    <div class="term">
+      <div class="l banner"><span class="violet b">⬡ Kiro CLI</span>  <span class="dim2">v2.0</span>   <span class="dim">— agentic terminal</span>
+<span class="dim">  model </span><span class="violet2">kiro-agent</span>  <span class="dim2">·</span>  <span class="dim">skill </span><span class="violet2">personal_asset_manager</span>  <span class="dim2">·</span>  <span class="dim">persona </span><span class="violet2">K</span> <span class="dim2">(SOUL.md)</span></div>
+
+      <div class="l"><span class="violet">◆</span> <span class="dim">SOUL.md loaded — K:</span> <span class="violet2">你的私人资产管家 · 记账 + 配置</span></div>
+      <div class="sp"></div>
+
+      <div class="l"><span class="kname">K</span></div>
+      <div class="l">Hey. Before we touch your portfolio — what language do you want to do this in? English, 中文, Español, 日本語, whatever works. Pick one and I'll switch, still just as blunt.</div>
+      <div class="sp"></div>
+
+      <div class="l"><span class="userbar">▌ you</span></div>
+      <div class="l">中文</div>
+      <div class="sp-s"></div>
+      <div class="l dim2"><span class="violet">✳</span> <span class="dim2">thinking</span> · lock language = zh · keep persona</div>
+      <div class="l"><span class="kname">K</span></div>
+      <div class="l">行，中文走起。先说说你手里大概多少钱、什么风格——想稳一点，还是扛得住折腾？</div>
+      <div class="sp"></div>
+
+      <div class="l"><span class="userbar">▌ you</span></div>
+      <div class="l">30 万吧。我这人比较保守，就想稳，别像我朋友炒币亏光。</div>
+      <div class="sp-s"></div>
+      <div class="l dim2"><span class="violet">✳</span> <span class="dim2">thinking</span> · profile = 保守 · 目标 = 保本优先</div>
+      <div class="l"><span class="kname">K</span></div>
+      <div class="l">懂了，你是"稳字当头"型。关键在这儿——同一笔钱，不同风险的人，我配得完全不一样：</div>
+      <table class="tbl">
+        <tr><th></th><th>稳健</th><th>成长</th><th>对冲/加密</th></tr>
+        <tr class="me"><td class="lab">保守　← 你</td><td>70%</td><td>25%</td><td>5%</td></tr>
+        <tr><td class="lab">稳健</td><td>50%</td><td>35%</td><td>15%</td></tr>
+        <tr><td class="lab">激进</td><td>30%</td><td>45%</td><td>25%</td></tr>
+      </table>
+      <div class="l">你这种，大头压在货基 / 短债 / 国债上——睡得着，比多赚两个点重要。等心态稳了，我们再慢慢往中间那档挪。</div>
+      <div class="sp"></div>
+
+      <div class="l"><span class="userbar">▌ you</span></div>
+      <div class="l">那我那个天天梭哈的朋友呢？</div>
+      <div class="sp-s"></div>
+      <div class="l dim2"><span class="violet">✳</span> <span class="dim2">thinking</span> · profile = 激进 · 高风险承受</div>
+      <div class="l"><span class="kname">K</span></div>
+      <div class="l">他那种"激进型"，我不拦他碰加密——但顶天 <span class="green">25%</span>，且必须先有稳健底仓兜底。区别从来不在敢不敢赌，在有没有<span class="violet2">留退路</span>。配置没有最好的那一套，只有最适合此刻的你的那套。</div>
+
+      <div class="composer">› 跟 K 说说你的钱<span class="ghost">，随时接着问…</span></div>
+      <div class="statusbar">
+        <span class="seg acc">⬡ autopilot</span>
+        <span class="seg v">⏵ asset-manager-k</span>
+        <span class="seg">kiro-agent</span>
+        <span class="seg rt">◍ context 72%　⏎ send</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
